@@ -17,10 +17,16 @@ export const Login = () => {
     setLoading(true);
 
     try {
-      // Usar phone en lugar de email
       await login(phone, password);
     } catch (err: any) {
-      setError(err.message || 'Login failed');
+      const message = err.message || 'Login failed';
+      if (message.includes('not found') || message.includes('Customer not found')) {
+        setError('❌ Cuenta no existe. ¿Deseas crear una nueva?');
+      } else if (message.includes('password') || message.includes('Invalid')) {
+        setError('❌ Teléfono o contraseña incorrectos');
+      } else {
+        setError(message);
+      }
     } finally {
       setLoading(false);
     }
