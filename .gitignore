@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+.DS_Store
+*.log
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.turbo/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock

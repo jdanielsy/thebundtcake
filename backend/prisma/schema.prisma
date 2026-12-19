@@ -1,0 +1,288 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ma/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ========== BUSINESS & LOCATIONS ==========
+
+model Business {
+  id                String   @id @default(cuid())
+  name              String   @unique
+  slug              String   @unique
+  logoUrl           String?
+  brandingColors    Json     @default("{\"primary\":\"#92c1e9\",\"secondary\":\"#e9a2b2\",\"periwinkle\":\"#b4b5df\"}")
+  subscriptionTier  String   @default("basic")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  locations    Location[]
+  employees    Employee[]
+  adminUsers   AdminUser[]
+
+  @@map("businesses")
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  businessId String
+  name      String
+  address   String
+  latitude  Float?
+  longitude Float?
+  phone     String?
+  email     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  business             Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  employees            Employee[]
+  customers            Customer[]
+  loyaltyCards         LoyaltyCard[]
+  transactionRecords   Transaction[]
+  qrCodes              LocationQrCode[]
+
+  @@unique([businessId, name])
+  @@map("locations")
+}
+
+// ========== USERS ==========
+
+model Employee {
+  id         String   @id @default(cuid())
+  businessId String
+  locationId String
+  email      String
+  passwordHash String
+  fullName   String?
+  phone      String?
+  role       String   @default("scanner") // 'scanner', 'manager', 'admin'
+  active     Boolean  @default(true)
+  lastLogin  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  location     Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@unique([businessId, locationId, email])
+  @@map("employees")
+}
+
+model AdminUser {
+  id         String   @id @default(cuid())
+  businessId String
+  email      String
+  passwordHash String
+  fullName   String?
+  role       String   @default("admin") // 'admin', 'owner'
+  active     Boolean  @default(true)
+  lastLogin  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, email])
+  @@map("admin_users")
+}
+
+// ========== CUSTOMERS & LOYALTY ==========
+
+model Customer {
+  id              String   @id @default(cuid())
+  locationId      String
+  email           String?
+  phone           String   @db.VarChar(20)
+  fullName        String
+  passwordHash    String?
+  dateOfBirth     DateTime?
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  location                Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  loyaltyProgress         CustomerLoyaltyProgress[]
+  transactions            Transaction[]
+  qrCodes                 QrCode[]
+  coupons                 CustomerCoupon[]
+  walletPasses            WalletPass[]
+  walletTokens            WalletToken[]
+
+  @@unique([locationId, phone])
+  @@map("customers")
+}
+
+model LoyaltyCard {
+  id             String   @id @default(cuid())
+  locationId     String
+  name           String
+  description    String?
+  type           String   // 'stamps', 'points', 'benefits', 'wallet'
+  ruleConfig     Json     // {"stamps_per_purchase":1, "max_stamps":10, "reward_at":10}
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  location       Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  customerProgress CustomerLoyaltyProgress[]
+  transactions   Transaction[]
+  coupons        Coupon[]
+
+  @@unique([locationId, name])
+  @@map("loyalty_cards")
+}
+
+model CustomerLoyaltyProgress {
+  id              String   @id @default(cuid())
+  customerId      String
+  loyaltyCardId   String
+  currentValue    Int      @default(0)
+  redeemsCount    Int      @default(0)
+  lastUpdated     DateTime @default(now()) @updatedAt
+
+  customer      Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  loyaltyCard   LoyaltyCard @relation(fields: [loyaltyCardId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, loyaltyCardId])
+  @@map("customer_loyalty_progress")
+}
+
+// ========== TRANSACTIONS & QR ==========
+
+model Transaction {
+  id              String   @id @default(cuid())
+  customerId      String
+  loyaltyCardId   String
+  employeeId      String?
+  locationId      String
+  valueGiven      Int
+  transactionType String   @default("earn") // 'earn', 'redeem', 'admin_adjust'
+  metadata        Json?
+  timestamp       DateTime @default(now())
+
+  customer    Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  loyaltyCard LoyaltyCard @relation(fields: [loyaltyCardId], references: [id], onDelete: Cascade)
+  employee    Employee?   @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  location    Location    @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([timestamp])
+  @@map("transactions")
+}
+
+model QrCode {
+  id        String   @id @default(cuid())
+  customerId String
+  code      String   @unique
+  value     String   // Encoded data
+  isActive  Boolean  @default(true)
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([code])
+  @@map("qr_codes")
+}
+
+// ========== COUPONS ==========
+
+model Coupon {
+  id              String   @id @default(cuid())
+  loyaltyCardId   String
+  title           String
+  description     String?
+  discountPercent Int?
+  discountFixed   Float?
+  validFrom       DateTime @default(now())
+  validUntil      DateTime
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  loyaltyCard LoyaltyCard @relation(fields: [loyaltyCardId], references: [id], onDelete: Cascade)
+  customerCoupons CustomerCoupon[]
+
+  @@map("coupons")
+}
+
+model CustomerCoupon {
+  id        String   @id @default(cuid())
+  customerId String
+  couponId  String
+  status    String   @default("available") // 'available', 'redeemed', 'expired'
+  redeemedAt DateTime?
+  createdAt DateTime @default(now())
+
+  customer  Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  coupon    Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, couponId])
+  @@map("customer_coupons")
+}
+
+// ========== WALLET MANAGEMENT (iOS & Android) ==========
+
+model WalletPass {
+  id              String   @id @default(cuid())
+  customerId      String
+  passType        String   @default("loyalty")
+  passData        Json
+  serialNumber    String   @unique
+  signature       String
+  passUrl         String
+  isActive        Boolean  @default(true)
+  expiresAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@map("wallet_passes")
+}
+
+model WalletToken {
+  id              String   @id @default(cuid())
+  customerId      String
+  jwtToken        String   @unique
+  classId         String
+  objectId        String
+  walletUrl       String
+  isActive        Boolean  @default(true)
+  expiresAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@map("wallet_tokens")
+}
+
+model LocationQrCode {
+  id              String   @id @default(cuid())
+  locationId      String
+  code            String   @unique
+  value           String
+  registrationUrl String
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@index([locationId])
+  @@map("location_qr_codes")
+}

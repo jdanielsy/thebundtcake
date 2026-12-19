@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bundt Cake - Loyalty System Mockups</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Color Palette - The Bundt Cake */
+        :root {
+            --blue-primary: #92c1e9;
+            --blue-dark: #6fa8d4;
+            --pink: #e9a2b2;
+            --periwinkle: #b4b5df;
+            --black: #2C2C2C;
+            --white: #FFFFFF;
+            --light-bg: #F9F6F3;
+            --success: #6BB969;
+            --warning: #E8A87C;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: var(--white);
+            border-bottom: 3px solid var(--blue-primary);
+            padding: 20px 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: var(--blue-dark);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--white);
+            color: var(--blue-dark);
+            border: 2px solid var(--blue-primary);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--blue-primary);
+            color: var(--white);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ===== ADMIN DASHBOARD ===== */
+        .dashboard {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+            color: var(--white);
+            padding: 30px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: var(--light-bg);
+        }
+
+        .metric-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--periwinkle);
+        }
+
+        .metric-card.pink {
+            border-left-color: var(--blue-primary);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+
+        .content-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--blue-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .table th {
+            background: var(--light-bg);
+            padding: 12px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--blue-dark);
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--pink);
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(107, 185, 105, 0.2);
+            color: var(--success);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--blue-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-dark);
+        }
+
+        .btn-secondary {
+            background: var(--periwinkle);
+            color: var(--white);
+        }
+
+        /* ===== WALLET CLIENT ===== */
+        .wallet {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .wallet-header {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .wallet-header p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .wallet-header h3 {
+            font-size: 14px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .client-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .qr-container {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: var(--light-bg);
+            border: 2px dashed var(--pink);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .wallet-body {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .loyalty-card {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .loyalty-card-label {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .loyalty-card-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .loyalty-card-info {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .stamps-visual {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stamp {
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.3);
+            border: 2px solid rgba(255,255,255,0.6);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .stamp.filled {
+            background: rgba(255,255,255,0.8);
+            color: var(--blue-dark);
+        }
+
+        .coupons-section {
+            margin-top: 30px;
+        }
+
+        .coupon {
+            background: var(--light-bg);
+            border-left: 4px solid var(--success);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .coupon-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--blue-dark);
+        }
+
+        .coupon-info p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .coupon-btn {
+            padding: 6px 16px;
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ===== SCANNING APP ===== */
+        .scanner {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .scanner-screen {
+            background: var(--black);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .scanner-top {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+            padding: 20px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .scanner-top h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .scanner-top p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .camera-view {
+            background: var(--black);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: var(--white);
+        }
+
+        .camera-frame {
+            width: 250px;
+            height: 250px;
+            border: 3px solid var(--periwinkle);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .scanner-controls {
+            background: var(--light-bg);
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .confirmation-screen {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .confirmation-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--blue-dark);
+            margin-bottom: 15px;
+        }
+
+        .confirmation-details {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-details p {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #666;
+        }
+
+        .confirmation-details strong {
+            color: var(--blue-dark);
+            font-size: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .table {
+                font-size: 12px;
+            }
+
+            .table td, .table th {
+                padding: 8px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧁 The Bundt Cake - Loyalty System</h1>
+        <p>Mockups del sistema de fidelización</p>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('admin')">Admin Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('wallet')">Wallet Cliente</button>
+            <button class="tab-btn" onclick="switchTab('scanner')">PWA Escaneo</button>
+        </div>
+
+        <!-- ===== ADMIN DASHBOARD ===== -->
+        <div id="admin" class="tab-content active">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h2>The Bundt Cake - Matriz</h2>
+                    <p>Panel de administración - Últimos 30 días</p>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric-card pink">
+                        <div class="metric-label">Clientes Nuevos</div>
+                        <div class="metric-value">24</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Sellos Otorgados</div>
+                        <div class="metric-value">187</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Canjes Realizados</div>
+                        <div class="metric-value">12</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Clientes Activos</div>
+                        <div class="metric-value">156</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-title">🎟️ Tarjetas de Lealtad</div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Tipo</th>
+                                <th>Clientes</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sellos por Compra</strong></td>
+                                <td>Sellos (1 por compra)</td>
+                                <td>156</td>
+                                <td><span class="status-badge status-active">Activa</span></td>
+                                <td><button class="btn btn-secondary">Editar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-title">🎁 Recompensas / Cupones</div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Cupón</th>
+                                <th>Descuento</th>
+                                <th>Canjeado</th>
+                                <th>Disponible</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Descuento 15% - 10 sellos</strong></td>
+                                <td>15% OFF</td>
+                                <td>12</td>
+                                <td>88</td>
+                                <td><button class="btn btn-secondary">Ver</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Postre Gratis - 15 sellos</strong></td>
+                                <td>Postre</td>
+                                <td>5</td>
+                                <td>Ilimitado</td>
+                                <td><button class="btn btn-secondary">Ver</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-primary">+ Nuevo Cupón</button>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-title">👥 Clientes Recientes</div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Sellos</th>
+                                <th>Última Visita</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>María González</strong></td>
+                                <td>maria@email.com</td>
+                                <td>+56 9 1234 5678</td>
+                                <td><strong>8/10</strong></td>
+                                <td>Hoy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Carlos López</strong></td>
+                                <td>carlos@email.com</td>
+                                <td>+56 9 2345 6789</td>
+                                <td><strong>5/10</strong></td>
+                                <td>Ayer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Andrea Ruiz</strong></td>
+                                <td>andrea@email.com</td>
+                                <td>+56 9 3456 7890</td>
+                                <td><strong>10/10</strong> ✓</td>
+                                <td>Hace 2 días</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== WALLET CLIENTE ===== -->
+        <div id="wallet" class="tab-content">
+            <div class="wallet">
+                <div class="wallet-header">
+                    <p>Mi Wallet de Fidelización</p>
+                    <div class="client-name">María González</div>
+                    <h3>The Bundt Cake</h3>
+                </div>
+
+                <div class="wallet-body">
+                    <div class="qr-container">
+                        <p style="font-size: 12px; color: #999; margin-bottom: 15px;">Mi QR Personalizado</p>
+                        <div class="qr-placeholder">
+                            🔲 QR Code<br>Único del cliente
+                        </div>
+                    </div>
+
+                    <div class="loyalty-card">
+                        <div class="loyalty-card-label">Mis Sellos</div>
+                        <div class="loyalty-card-value">8/10</div>
+                        <div class="loyalty-card-info">📌 ¡Casi llenas! Solo 2 sellos más para un regalo</div>
+                        <div class="stamps-visual">
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp filled">✓</div>
+                            <div class="stamp">9</div>
+                            <div class="stamp">10</div>
+                        </div>
+                    </div>
+
+                    <div class="coupons-section">
+                        <div class="section-title">🎁 Mis Cupones Disponibles</div>
+
+                        <div class="coupon">
+                            <div class="coupon-info">
+                                <h4>Descuento 15% OFF</h4>
+                                <p>Válido hasta 31 de Dic</p>
+                            </div>
+                            <button class="coupon-btn">Usar</button>
+                        </div>
+
+                        <div class="coupon">
+                            <div class="coupon-info">
+                                <h4>Café Gratis</h4>
+                                <p>En tu próxima visita</p>
+                            </div>
+                            <button class="coupon-btn">Usar</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
+                        <p style="font-size: 12px; color: #999;">Última actualización: Hoy a las 14:32</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SCANNING APP ===== -->
+        <div id="scanner" class="tab-content">
+            <div class="scanner">
+                <div class="scanner-screen">
+                    <div class="scanner-top">
+                        <h2>Escanear Cliente</h2>
+                        <p>The Bundt Cake - Matriz</p>
+                    </div>
+
+                    <div class="camera-view">
+                        <div class="camera-frame">
+                            📱 Apunta a un QR<br>para escanear
+                        </div>
+                    </div>
+
+                    <div class="scanner-controls">
+                        <button class="btn btn-primary">📸 Escanear</button>
+                        <button class="btn btn-secondary">↩️ Atrás</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h3 style="text-align: center; color: var(--blue-dark); margin-bottom: 20px;">Pantalla de Confirmación</h3>
+                <div class="confirmation-screen">
+                    <div class="success-icon">✓</div>
+                    <div class="confirmation-title">¡Sello Sumado!</div>
+
+                    <div class="confirmation-details">
+                        <p>Cliente:</p>
+                        <strong>María González</strong>
+                        <p style="margin-top: 15px;">Sellos Acumulados:</p>
+                        <strong>9/10</strong>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">Siguiente Cliente</button>
+                    <button class="btn btn-secondary" style="width: 100%;">Deshacer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
